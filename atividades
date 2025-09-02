@@ -1,0 +1,265 @@
+# Atividade 1 – "Meu primeiro Hello World"
+# Este programa exibe uma mensagem no console
+
+def main():
+    print("👉 Bem-vindo ao curso de Desenvolvimento Desktop!")
+
+# Chamada da função principal
+if __name__ == "__main__":
+    main()
+import tkinter as tk
+
+def main():
+    # Criando a janela principal
+    janela = tk.Tk()
+    
+    # Definindo o título da janela
+    janela.title("Minha Primeira Janela")
+    
+    # Definindo o tamanho da janela (largura x altura)
+    janela.geometry("400x300")
+    
+    # Mantém a janela aberta
+    janela.mainloop()
+
+if __name__ == "__main__":
+    main()
+import tkinter as tk
+
+def mudar_texto():
+    rotulo.config(text="Botão clicado!")
+
+def main():
+    global rotulo  # para permitir que a função alterar acesse o rótulo
+    
+    # Criando a janela principal
+    janela = tk.Tk()
+    janela.title("Interatividade")
+    janela.geometry("400x300")
+    
+    # Criando um rótulo
+    rotulo = tk.Label(janela, text="Clique no botão.", font=("Arial", 14))
+    rotulo.pack(pady=20)
+    
+    # Criando um botão
+    botao = tk.Button(janela, text="Clique aqui", command=mudar_texto, font=("Arial", 12))
+    botao.pack(pady=10)
+    
+    # Mantém a janela aberta
+    janela.mainloop()
+
+if __name__ == "__main__":
+    main()
+import tkinter as tk
+
+def main():
+    # Criando a janela principal
+    janela = tk.Tk()
+    
+    # Definindo título
+    janela.title("Meu App Colorido")
+    
+    # Definindo tamanho (largura x altura)
+    janela.geometry("500x300")
+    
+    # Definindo cor de fundo
+    janela.configure(bg="yellow")
+    
+    # Mantém a janela aberta
+    janela.mainloop()
+
+if __name__ == "__main__":
+    main()
+import tkinter as tk
+
+# Criando a janela principal  
+janela = tk.Tk()
+janela.title("Atividade 5 - Caixa de Texto")
+janela.geometry("400x200")
+
+# Função que será chamada ao clicar no botão
+def enviar():
+    nome = entrada.get()  # pega o texto digitado na caixa
+    rotulo.config(text=f"Olá, {nome}!")  # atualiza o rótulo
+
+# Caixa de texto
+entrada = tk.Entry(janela, width=30)
+entrada.pack(pady=10)
+
+# Botão Enviar
+botao = tk.Button(janela, text="Enviar", command=enviar)
+botao.pack(pady=5)
+
+# Rótulo para mostrar a mensagem
+rotulo = tk.Label(janela, text="")
+rotulo.pack(pady=10)
+
+# Inicia o loop da interface
+janela.mainloop() 
+import tkinter as tk
+
+# Criando a janela principal
+janela = tk.Tk()
+janela.title("Atividade 6 - Contador de Cliques")
+janela.geometry("300x200")
+
+# Variável para contar os cliques
+contador = 0
+
+# Função que incrementa o contador
+def contar():
+    global contador
+    contador += 1
+    rotulo.config(text=f"Cliques: {contador}")
+
+# Botão que será clicado
+botao = tk.Button(janela, text="Clique aqui", command=contar)
+botao.pack(pady=20)
+
+# Rótulo que mostra o número de cliques
+rotulo = tk.Label(janela, text="Cliques: 0")
+rotulo.pack(pady=10)
+
+# Loop principal da janela
+janela.mainloop()
+import tkinter as tk
+
+def mudar_cor(cor):
+    janela.config(bg=cor)
+
+janela = tk.Tk()
+janela.title("Mudar Cor de Fundo")
+
+btn_vermelho = tk.Button(janela, text="Vermelho", command=lambda: mudar_cor("red"))
+btn_verde = tk.Button(janela, text="Verde", command=lambda: mudar_cor("green"))
+btn_azul = tk.Button(janela, text="Azul", command=lambda: mudar_cor("blue"))
+
+btn_vermelho.pack(pady=5)
+btn_verde.pack(pady=5)
+btn_azul.pack(pady=5)
+
+janela.mainloop()
+import tkinter as tk
+
+def calcular():
+    n1 = float(entry1.get())
+    n2 = float(entry2.get())
+    resultado.config(text=f"Soma: {n1 + n2}")
+
+janela = tk.Tk()
+janela.title("Calculadora Simples")
+
+entry1 = tk.Entry(janela)
+entry2 = tk.Entry(janela)
+btn_calcular = tk.Button(janela, text="Calcular", command=calcular)
+resultado = tk.Label(janela, text="Soma:")
+
+entry1.pack(pady=5)
+entry2.pack(pady=5)
+btn_calcular.pack(pady=5)
+resultado.pack(pady=5)
+
+janela.mainloop()
+import tkinter as tk
+
+def login():
+    usuario = entry_usuario.get()
+    senha = entry_senha.get()
+    if usuario == "admin" and senha == "123":
+        resultado.config(text="Acesso permitido", fg="green")
+    else:
+        resultado.config(text="Acesso negado", fg="red")
+
+janela = tk.Tk()
+janela.title("Login Simples")
+
+tk.Label(janela, text="Usuário:").pack()
+entry_usuario = tk.Entry(janela)
+entry_usuario.pack()
+
+tk.Label(janela, text="Senha:").pack()
+entry_senha = tk.Entry(janela, show="*")
+entry_senha.pack()
+
+btn_login = tk.Button(janela, text="Entrar", command=login)
+btn_login.pack(pady=5)
+
+resultado = tk.Label(janela, text="")
+resultado.pack()
+
+janela.mainloop()
+import tkinter as tk
+
+def mudar_texto(msg):
+    rotulo.config(text=msg)
+
+janela = tk.Tk()
+janela.title("Mensagens")
+
+rotulo = tk.Label(janela, text="Clique em um botão")
+rotulo.pack(pady=10)
+
+btn_bomdia = tk.Button(janela, text="Bom dia", command=lambda: mudar_texto("Bom dia!"))
+btn_boatarde = tk.Button(janela, text="Boa tarde", command=lambda: mudar_texto("Boa tarde!"))
+btn_boanoite = tk.Button(janela, text="Boa noite", command=lambda: mudar_texto("Boa noite!"))
+
+btn_bomdia.pack(pady=5)
+btn_boatarde.pack(pady=5)
+btn_boanoite.pack(pady=5)
+
+janela.mainloop()
+import tkinter as tk
+
+def contador(n=10):
+    if n >= 0:
+        rotulo.config(text=str(n))
+        janela.after(1000, contador, n-1)
+
+janela = tk.Tk()
+janela.title("Contador Regressivo")
+
+rotulo = tk.Label(janela, text="10", font=("Arial", 20))
+rotulo.pack(pady=20)
+
+contador()
+
+janela.mainloop()
+import tkinter as tk
+
+janela = tk.Tk()
+janela.title("Texto Personalizado")
+
+rotulo = tk.Label(janela, text="Texto Personalizado", font=("Arial", 20), fg="blue")
+rotulo.pack(pady=20)
+
+janela.mainloop()
+import tkinter as tk
+
+def salvar():
+    compromisso = entry.get()
+    if compromisso:
+        lista.insert(tk.END, compromisso)
+        entry.delete(0, tk.END)
+
+janela = tk.Tk()
+janela.title("Mini Agenda")
+
+entry = tk.Entry(janela, width=30)
+entry.pack(pady=5)
+
+btn_salvar = tk.Button(janela, text="Salvar", command=salvar)
+btn_salvar.pack(pady=5)
+
+lista = tk.Listbox(janela, width=40, height=10)
+lista.pack(pady=5)
+
+janela.mainloop()
+import tkinter as tk
+
+janela = tk.Tk()
+janela.title("Sair da Aplicação")
+
+btn_sair = tk.Button(janela, text="Sair", command=janela.destroy)
+btn_sair.pack(pady=20)
+
+janela.mainloop()
